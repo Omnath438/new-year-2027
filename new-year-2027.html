@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Naya Saal 2027</title>
+<meta name="claude:search" content="A New Year 2027 page for a college group. It has a live countdown to midnight in IST, tap-to-launch fireworks, a name-based fortune reveal, a college life bingo card, a wish maker with a reload button and five optional mini games: memory match, catch the stars, trivia, number guess and word scramble. It makes a shareable result card picture from your fortune, bingo and game scores, and saves results privately for the page owner. Bright taxi yellow, tram blue and ink look with hard shadows, like a Kolkata street poster.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Manrope:wght@500;700;800&display=swap">
+<style>
+/* Layout: Kolkata street-poster look. Taxi-yellow ground, tram-blue fireworks hero, white ink-outlined cards with hard shadows. Single column: countdown, fortune, bingo, wish maker, optional games. */
+:root{
+  --taxi:#f6c52c; --ink:#17181f; --paper:#ffffff; --tram:#2347d5; --deep:#16206b;
+  --red:#c62f1f; --mint:#9be7b9; --soft:#fff3c4; --muted:#41434f;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--taxi)}
+body{
+  color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;font-weight:500;
+  padding-block:0 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:30px;padding-top:30px}
+h1,h2{font-family:var(--display);line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.5rem,5vw,2rem);font-weight:800}
+p{margin:0}
+.eyebrow{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:800}
+.sub{color:var(--muted);max-width:54ch}
+:focus-visible{outline:3px solid var(--tram);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:3px solid var(--ink);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  padding:40px max(16px,env(safe-area-inset-left,0px)) 38px;background:var(--deep);color:#fff}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.hero-in{position:relative;max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px;pointer-events:none}
+.hero-in .btn,.hero-in .tz{pointer-events:auto}
+.hero .eyebrow{color:var(--taxi)}
+.from{align-self:flex-start;background:var(--taxi);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 #fff;padding:5px 14px;font-size:.82rem;font-weight:800;max-width:100%;overflow-wrap:anywhere}
+.hero .sub{color:#dbe1ff}
+.hero :focus-visible{outline-color:#fff}
+h1{font-size:clamp(2.7rem,12vw,5.4rem);font-weight:800;letter-spacing:-.025em}
+h1 span{color:var(--taxi)}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.unit{background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--taxi);padding:12px 4px 10px;text-align:center;min-width:0}
+.unit b{display:block;font-family:var(--display);font-size:clamp(1.8rem,8vw,3.2rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.unit i{font-style:normal;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tz{font-size:.82rem;color:#dbe1ff}
+.done{font-family:var(--display);font-size:clamp(1.6rem,7vw,2.6rem);font-weight:800;color:var(--taxi)}
+
+.btn{font:800 .95rem var(--body);color:#fff;background:var(--ink);border:2.5px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--red);padding:10px 18px;cursor:pointer;align-self:flex-start;min-height:46px;display:inline-flex;align-items:center;gap:8px;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--red)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--red)}
+.btn.alt{background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.btn.alt:hover{box-shadow:2px 2px 0 var(--ink)}
+.btn.alt:active{box-shadow:0 0 0 var(--ink)}
+.btn.sun{background:var(--taxi);color:var(--ink);border-color:var(--ink);box-shadow:3px 3px 0 #fff}
+.btn.sun:hover{box-shadow:2px 2px 0 #fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+
+/* cards */
+section{background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:22px 18px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+label{font-size:.8rem;font-weight:800;color:var(--muted);display:block;margin-bottom:4px}
+input,select{font:700 1rem var(--body);color:var(--ink);background:var(--paper);border:2.5px solid var(--ink);border-radius:10px;padding:10px 14px;min-height:46px;width:100%;min-width:0}
+input::placeholder{color:#7c7e8c}
+.field{flex:1 1 200px;min-width:0}
+
+/* fortune */
+.fortune{border-radius:12px;padding:18px;background:var(--soft);border:2.5px solid var(--ink);display:flex;flex-direction:column;gap:12px}
+.fortune .big{font-family:var(--display);font-size:clamp(1.3rem,5vw,1.8rem);font-weight:800;line-height:1.15;text-wrap:balance}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:5px 14px 5px 6px;font-size:.85rem;font-weight:800}
+.chip em{font-style:normal;color:var(--muted);font-weight:700}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink)}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:.8rem;font-variant-numeric:tabular-nums}
+
+/* bingo */
+.bingo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cell{font:700 .82rem/1.3 var(--body);color:var(--ink);background:var(--paper);border:2.5px solid var(--ink);border-radius:10px;padding:10px 8px;min-height:84px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.cell:hover{background:var(--soft)}
+.cell[aria-pressed="true"]{background:var(--tram);color:#fff}
+.score{font-weight:800;color:var(--tram);font-variant-numeric:tabular-nums}
+
+/* wish */
+.wish{white-space:pre-wrap;background:var(--soft);border:2.5px dashed var(--ink);border-radius:12px;padding:16px;font-size:1.02rem;font-weight:600;overflow-wrap:anywhere;min-height:5.5em}
+.meta{font-size:.82rem;color:var(--muted);font-weight:700}
+.toast{min-height:1.3em;font-size:.85rem;color:var(--tram);font-weight:800}
+.spin svg{animation:spin .5s ease}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* games */
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.gtab{font:800 .85rem var(--body);color:var(--ink);background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer}
+.gtab[aria-selected="true"]{background:var(--ink);color:#fff}
+.gpanel{display:flex;flex-direction:column;gap:14px;min-width:0}
+.gmsg{font-weight:800;min-height:1.5em}
+.stat{display:flex;gap:16px;flex-wrap:wrap;font-weight:800;font-variant-numeric:tabular-nums}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mcard{font:800 .85rem var(--body);color:#fff;background:var(--tram);border:2.5px solid var(--ink);border-radius:10px;min-height:70px;cursor:pointer;padding:4px;overflow-wrap:anywhere}
+.mcard.up{color:var(--ink)}
+.arena{position:relative;height:250px;background:var(--deep);border:2.5px solid var(--ink);border-radius:12px;overflow:hidden}
+.star{position:absolute;width:54px;height:54px;border:0;padding:0;cursor:pointer;background:var(--taxi);clip-path:polygon(50% 0,62% 36%,98% 36%,69% 58%,80% 95%,50% 72%,20% 95%,31% 58%,2% 36%,38% 36%)}
+.q{font-family:var(--display);font-size:1.25rem;font-weight:800;line-height:1.2;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{font:700 1rem var(--body);text-align:left;color:var(--ink);background:var(--paper);border:2.5px solid var(--ink);border-radius:10px;padding:10px 14px;min-height:46px;cursor:pointer}
+.opt:hover:not([disabled]){background:var(--soft)}
+.opt.ok{background:var(--mint)}
+.opt.bad{background:#ffb8ae}
+.scr{font-family:var(--display);font-size:clamp(1.8rem,9vw,2.8rem);font-weight:800;letter-spacing:.14em;overflow-wrap:anywhere}
+/* result card and saving */
+.cardbox{display:flex;flex-direction:column;gap:12px}
+.cardbox img{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;width:100%;max-width:420px;height:auto;display:block;border:2.5px solid var(--ink);border-radius:12px;background:var(--paper)}
+footer{text-align:center;font-weight:800;padding-top:4px}
+
+/* midnight celebration */
+.party{position:fixed;inset:0;z-index:50;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;
+  padding:calc(24px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow:auto}
+.party[hidden],.cardbox[hidden]{display:none!important}
+.party canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.party-in{position:relative;text-align:center;max-width:720px;display:flex;flex-direction:column;align-items:center;gap:18px;pointer-events:none;min-width:0}
+.party-in .row{pointer-events:auto;justify-content:center}
+.party .eyebrow{color:var(--taxi)}
+.party-h{font-size:clamp(2.6rem,13vw,6rem);font-weight:800;letter-spacing:-.02em;color:#fff}
+.party-h span{color:var(--taxi)}
+.party-line{font-family:var(--display);font-size:clamp(1.2rem,5vw,1.8rem);font-weight:800;color:var(--taxi);min-height:2.4em;text-wrap:balance}
+.party :focus-visible{outline-color:#fff}
+
+@media (min-width:560px){.cell{font-size:.92rem;min-height:96px}section{padding:28px}.mcard{min-height:84px;font-size:.95rem}}
+@media (max-width:420px){section{box-shadow:4px 4px 0 var(--ink)}}
+@media (prefers-reduced-motion:reduce){.spin svg{animation:none}.btn{transition:none}}
+</style>
+
+<div class="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="from">From Cyber Security Department - OM</p>
+    <p class="eyebrow">College group party</p>
+    <h1>New Year <span>2027</span></h1>
+    <p class="sub">Whether we know each other or not, let us all start the year together. Tap anywhere on this sky for fireworks.</p>
+    <div id="clockBox">
+      <div class="clock" role="timer" aria-live="off">
+        <div class="unit"><b id="d">00</b><i>days</i></div>
+        <div class="unit"><b id="h">00</b><i>hours</i></div>
+        <div class="unit"><b id="m">00</b><i>mins</i></div>
+        <div class="unit"><b id="s">00</b><i>secs</i></div>
+      </div>
+      <p class="tz" style="margin-top:12px">Counting down to midnight, 1 January 2027 (IST)</p>
+    </div>
+    <p class="done" id="done" hidden>Happy New Year 2027!</p>
+    <button class="btn sun" id="boom" type="button">Launch fireworks</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section aria-labelledby="fh">
+    <div>
+      <p class="eyebrow">Stop 1</p>
+      <h2 id="fh">What does 2027 have for you?</h2>
+    </div>
+    <p class="sub">Type your name, or any name. The same name always gets the same fortune, so compare with friends.</p>
+    <div class="row">
+      <div class="field">
+        <label for="fname">Your name</label>
+        <input id="fname" type="text" placeholder="e.g. Riya" maxlength="30" autocomplete="off">
+      </div>
+      <button class="btn" id="reveal" type="button" style="align-self:flex-end">Reveal my 2027</button>
+    </div>
+    <div class="fortune" id="fortune" hidden>
+      <p class="big" id="fText"></p>
+      <div class="chips">
+        <span class="chip"><span class="num" id="fNum">7</span><em>lucky number</em></span>
+        <span class="chip"><span class="sw" id="fSw"></span><em id="fCol">colour</em></span>
+        <span class="chip"><em>semester mood</em><span id="fMood"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="bh">
+    <div>
+      <p class="eyebrow">Stop 2</p>
+      <h2 id="bh">College life bingo 2027</h2>
+    </div>
+    <p class="sub">Tap a square when it happens to you this year. Get three in a row, then post it in the group.</p>
+    <div class="bingo" id="bingo"></div>
+    <div class="row" style="align-items:center;justify-content:space-between">
+      <p class="score" id="score">0 of 9 done</p>
+      <button class="btn alt" id="reset" type="button">Clear card</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="wh">
+    <div>
+      <p class="eyebrow">Stop 3</p>
+      <h2 id="wh">Make a wish for the group</h2>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="wname">Sign it as</label>
+        <input id="wname" type="text" placeholder="Your name" maxlength="30" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="wstyle">Style</label>
+        <select id="wstyle">
+          <option value="funny">Funny</option>
+          <option value="sweet">Sweet</option>
+          <option value="filmy">Filmy</option>
+          <option value="topper">Topper energy</option>
+        </select>
+      </div>
+    </div>
+    <div class="wish" id="wish" aria-live="polite"></div>
+    <p class="meta" id="wcount"></p>
+    <div class="row">
+      <button class="btn alt" id="copy" type="button">Copy wish</button>
+      <button class="btn" id="reload" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
+        Reload wish
+      </button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+  </section>
+
+  <section aria-labelledby="gh">
+    <div>
+      <p class="eyebrow">Optional</p>
+      <h2 id="gh">Play corner</h2>
+    </div>
+    <p class="sub">Five quick games. Play one, play all, or skip this part.</p>
+    <div class="tabs" role="tablist" aria-label="Games">
+      <button class="gtab" role="tab" type="button" data-g="memory" aria-selected="true">Memory match</button>
+      <button class="gtab" role="tab" type="button" data-g="stars" aria-selected="false">Catch the stars</button>
+      <button class="gtab" role="tab" type="button" data-g="trivia" aria-selected="false">New Year quiz</button>
+      <button class="gtab" role="tab" type="button" data-g="guess" aria-selected="false">Guess the number</button>
+      <button class="gtab" role="tab" type="button" data-g="scramble" aria-selected="false">Word scramble</button>
+    </div>
+
+    <div class="gpanel" data-g="memory" role="tabpanel">
+      <p class="sub">Flip two cards at a time and find all six matching pairs in as few moves as you can.</p>
+      <div class="mem" id="mem"></div>
+      <div class="stat"><span id="mMoves">Moves: 0</span><span id="mBest"></span></div>
+      <p class="gmsg" id="mMsg" role="status"></p>
+      <button class="btn alt" id="mNew" type="button">Shuffle again</button>
+    </div>
+
+    <div class="gpanel" data-g="stars" role="tabpanel" hidden>
+      <p class="sub">You have 20 seconds. Tap each star before it jumps somewhere else.</p>
+      <div class="arena" id="arena"><button class="star" id="star" type="button" aria-label="Star" hidden></button></div>
+      <div class="stat"><span id="sTime">Time: 20</span><span id="sScore">Stars: 0</span><span id="sBest"></span></div>
+      <p class="gmsg" id="sMsg" role="status"></p>
+      <button class="btn" id="sStart" type="button">Start</button>
+    </div>
+
+    <div class="gpanel" data-g="trivia" role="tabpanel" hidden>
+      <p class="meta" id="tCount"></p>
+      <p class="q" id="tq"></p>
+      <div class="opts" id="to"></div>
+      <p class="gmsg" id="tMsg" role="status"></p>
+      <button class="btn" id="tNext" type="button" hidden>Next question</button>
+    </div>
+
+    <div class="gpanel" data-g="guess" role="tabpanel" hidden>
+      <p class="sub">I am thinking of a number from 1 to 50. You get 6 tries and I will say higher or lower.</p>
+      <div class="row">
+        <div class="field">
+          <label for="gIn">Your guess</label>
+          <input id="gIn" type="number" inputmode="numeric" min="1" max="50" placeholder="1 to 50">
+        </div>
+        <button class="btn" id="gGo" type="button" style="align-self:flex-end">Guess</button>
+      </div>
+      <p class="gmsg" id="gMsg" role="status"></p>
+      <button class="btn alt" id="gNew" type="button">New number</button>
+    </div>
+
+    <div class="gpanel" data-g="scramble" role="tabpanel" hidden>
+      <p class="meta" id="wsCount"></p>
+      <p class="scr" id="wsWord" aria-live="polite"></p>
+      <div class="row">
+        <div class="field">
+          <label for="wsIn">Unscramble the New Year word</label>
+          <input id="wsIn" type="text" autocomplete="off" autocapitalize="characters" placeholder="Type the word">
+        </div>
+        <button class="btn" id="wsGo" type="button" style="align-self:flex-end">Check</button>
+      </div>
+      <p class="gmsg" id="wsMsg" role="status"></p>
+      <div class="row">
+        <button class="btn alt" id="wsHint" type="button">Hint</button>
+        <button class="btn alt" id="wsSkip" type="button">Skip</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ch">
+    <div>
+      <p class="eyebrow">Stop 4</p>
+      <h2 id="ch">Your 2027 result card</h2>
+    </div>
+    <p class="sub">Gather your fortune, bingo and best game scores into one picture. Post it in any group, story or status.</p>
+    <div class="row">
+      <div class="field">
+        <label for="cname">Name on the card</label>
+        <input id="cname" type="text" maxlength="30" placeholder="Your name" autocomplete="off">
+      </div>
+      <button class="btn" id="mkCard" type="button" style="align-self:flex-end">Make my card</button>
+    </div>
+    <div class="cardbox" id="cardBox" hidden>
+      <img id="cardImg" alt="Your New Year 2027 result card with your fortune, bingo and game scores" width="1080" height="1350">
+      <div class="row">
+        <button class="btn" id="saveCard" type="button">Download my card</button>
+      </div>
+      <p class="meta" id="cardHint">Tap Download my card. If nothing happens, press and hold the picture to save it.</p>
+    </div>
+    <p class="toast" id="cloudMsg" role="status"></p>
+  </section>
+
+  <footer>Happy New Year.</footer>
+</main>
+
+<div class="party" id="party" role="dialog" aria-modal="true" aria-labelledby="partyT" hidden>
+  <canvas id="fx2" aria-hidden="true"></canvas>
+  <div class="party-in">
+    <p class="eyebrow">12:00 am, 1 January 2027</p>
+    <h2 class="party-h" id="partyT">Happy New Year <span>2027!</span></h2>
+    <p class="party-line" id="partyLine" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn sun" id="partyWish" type="button">Make a wish for the group</button>
+      <button class="btn alt" id="partyClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var MK='naya-saal-2027-mem', SK='naya-saal-2027-stars', QK='naya-saal-2027-quiz', GK='naya-saal-2027-guess', WK='naya-saal-2027-word', OPT='naya-saal-2027-saveopt';
+  var myName='', lastFortune=null, lastWish=null;
+
+  /* ---------- saving for the page owner (db) ---------- */
+  var cloud={ref:null,on:true,pending:null,timer:null,writing:false};
+  function merge(a,b){for(var k in b){var v=b[k];if(v&&typeof v==='object'&&!Array.isArray(v)){a[k]=merge(a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k])?a[k]:{},v)}else{a[k]=v}}return a}
+  function cloudStatus(t){$('cloudMsg').textContent=t}
+  function cloudSave(patch){
+    if(!cloud.ref||!cloud.on)return;
+    cloud.pending=merge(cloud.pending||{},patch);
+    clearTimeout(cloud.timer); cloud.timer=setTimeout(cloudFlush,900);
+  }
+  function cloudFlush(){
+    if(cloud.writing||!cloud.pending||!cloud.on)return;
+    var p=cloud.pending; cloud.pending=null; cloud.writing=true; p.updatedAt=Date.now();
+    cloud.ref.update(p).catch(function(e){
+      if(e&&e.code==='invalid_argument'){p.createdAt=Date.now();return cloud.ref.set(p)}
+      throw e;
+    }).then(function(){cloudStatus('')},function(){cloudStatus('Could not save right now. Your card still works.')}).then(function(){
+      cloud.writing=false; if(cloud.pending&&cloud.on){clearTimeout(cloud.timer);cloud.timer=setTimeout(cloudFlush,300)}
+    });
+  }
+  function setName(n){n=(n||'').trim().slice(0,30); if(!n||n===myName)return; myName=n; cloudSave({name:n})}
+
+  /* ---------- countdown ---------- */
+  var TARGET = Date.UTC(2026,11,31,18,30,0); // 1 Jan 2027 00:00 IST
+  var celebrated = false;
+  function pad(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var diff = TARGET - Date.now();
+    if(diff<=0){
+      $('clockBox').hidden = true; $('done').hidden = false;
+      if(!celebrated){celebrated=true; bigShow(); setTimeout(celebrate,400);}
+      return;
+    }
+    var t=Math.floor(diff/1000);
+    $('d').textContent = pad(Math.floor(t/86400));
+    $('h').textContent = pad(Math.floor(t%86400/3600));
+    $('m').textContent = pad(Math.floor(t%3600/60));
+    $('s').textContent = pad(t%60);
+  }
+  tick(); setInterval(tick,1000);
+
+  /* ---------- fireworks ---------- */
+  var cv=$('fx'), ctx=cv.getContext('2d'), W=0,H=0, dpr=Math.min(window.devicePixelRatio||1,2);
+  var parts=[], reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cols=['#ffd23f','#ff6b4a','#ffffff','#7fd0ff','#6be39a','#ff9ad0'];
+  function size(){
+    var r=cv.getBoundingClientRect(); W=r.width; H=r.height;
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  size(); window.addEventListener('resize',size);
+  function burst(x,y,n){
+    var c=cols[Math.floor(Math.random()*cols.length)], c2=cols[Math.floor(Math.random()*cols.length)];
+    n=n||(reduce?18:56);
+    for(var i=0;i<n;i++){
+      var a=Math.PI*2*i/n+Math.random()*.15, sp=1.2+Math.random()*3.2;
+      parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,dec:.012+Math.random()*.014,col:i%3?c:c2});
+    }
+  }
+  function bigShow(){
+    for(var i=0;i<9;i++)(function(i){setTimeout(function(){burst(W*(.1+Math.random()*.8),H*(.15+Math.random()*.5),70)},i*350)})(i);
+  }
+  function frame(){
+    ctx.globalCompositeOperation='destination-out'; ctx.fillStyle='rgba(0,0,0,.22)'; ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    for(var i=parts.length-1;i>=0;i--){
+      var p=parts[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=.035; p.vx*=.985; p.life-=p.dec;
+      if(p.life<=0){parts.splice(i,1);continue}
+      ctx.globalAlpha=Math.max(p.life,0); ctx.fillStyle=p.col;
+      ctx.beginPath(); ctx.arc(p.x,p.y,2.2,0,6.2832); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  cv.addEventListener('pointerdown',function(e){var r=cv.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top)});
+  document.querySelector('.hero').addEventListener('pointerdown',function(e){
+    if(e.target===cv||e.target.closest('button'))return;
+    var r=cv.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top);
+  });
+  $('boom').addEventListener('click',function(){bigShow()});
+  if(!reduce){
+    setInterval(function(){ if(!document.hidden) burst(W*(.1+Math.random()*.8),H*(.1+Math.random()*.6)); },2600);
+  }
+  setTimeout(function(){burst(W*.5,H*.4,64)},500);
+  function cheer(){burst(W*.3,H*.4,60);burst(W*.7,H*.4,60)}
+
+  /* ---------- fortune ---------- */
+  function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h}
+  var preds=[
+    "You will submit one assignment before the deadline and everyone will ask what happened.",
+    "A random group chat message turns into your best friendship of the year.",
+    "Your attendance will improve, but only on the days that matter least.",
+    "Someone you have never spoken to will borrow your pen and become a lifelong friend.",
+    "The canteen will finally get a new item and it will be your favourite.",
+    "You will find the perfect study spot, then tell nobody about it.",
+    "A surprise holiday is announced the morning of your hardest exam.",
+    "You will crack the one subject you were most scared of.",
+    "A group project goes smoothly. Yes, really.",
+    "You will learn something new from a person you did not expect."
+  ];
+  var colors=[["Taxi yellow","#f6c52c"],["Tram blue","#2347d5"],["Signal red","#e0402f"],["Mint","#2fb577"],["Lavender","#9b7bea"],["Rose","#ff6fa8"]];
+  var moods=["Chill","Hustle","Chai-powered","Main character","Last-bench legend","Topper arc"];
+  function showFortune(f){
+    $('fText').textContent=f.text; $('fNum').textContent=f.num;
+    $('fSw').style.background=f.hex; $('fCol').textContent=f.color; $('fMood').textContent=f.mood;
+    $('fortune').hidden=false;
+  }
+  function fortune(){
+    var name=$('fname').value.trim(), seed=name?hash(name.toLowerCase()):Math.floor(Math.random()*1e9);
+    var c=colors[seed%colors.length];
+    var who=name?name+", ":"";
+    var f={text:who+preds[(seed>>3)%preds.length].replace(/^./,function(x){return name?x.toLowerCase():x}),num:(seed>>5)%99+1,color:c[0],hex:c[1],mood:moods[(seed>>7)%moods.length]};
+    showFortune(f); lastFortune=f;
+    if(name){$('cname').value=name; setName(name)}
+    cloudSave({fortune:f});
+    burst(W*.5,H*.35,50);
+  }
+  $('reveal').addEventListener('click',fortune);
+  $('fname').addEventListener('keydown',function(e){if(e.key==='Enter')fortune()});
+
+  /* ---------- bingo ---------- */
+  var squares=[
+    "Bunk a class and not get caught","Submit an assignment at 11:59 pm","Attendance shortage panic",
+    "Chai or coffee at the canteen with friends","Carry a group project alone","Borrow a topper's notes",
+    "Make a new friend from this group","Pull an all-nighter before an exam","Actually follow your timetable"
+  ];
+  var KEY='naya-saal-2027-bingo', state=[];
+  try{state=JSON.parse(load(KEY)||'[]')}catch(e){state=[]}
+  var grid=$('bingo');
+  squares.forEach(function(t,i){
+    var b=document.createElement('button'); b.type='button'; b.className='cell'; b.textContent=t;
+    b.setAttribute('aria-pressed',state.indexOf(i)>-1?'true':'false');
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',on);
+      var k=state.indexOf(i); if(on&&k<0)state.push(i); if(!on&&k>-1)state.splice(k,1);
+      save(KEY,JSON.stringify(state));
+      score(true);
+    });
+    grid.appendChild(b);
+  });
+  var lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  function score(fire){
+    var n=state.length, hit=lines.some(function(l){return l.every(function(i){return state.indexOf(i)>-1})});
+    $('score').textContent=n+' of 9 done'+(hit?'. Bingo!':'');
+    if(hit&&fire)cheer();
+    if(fire)cloudSave({bingo:state.slice(),bingoDone:hit});
+  }
+  score(false);
+  $('reset').addEventListener('click',function(){
+    state=[]; try{localStorage.removeItem(KEY)}catch(e){}
+    Array.prototype.forEach.call(grid.children,function(b){b.setAttribute('aria-pressed','false')}); score(false); cloudSave({bingo:[],bingoDone:false});
+  });
+
+  /* ---------- wish maker ---------- */
+  var wishes={
+    funny:[
+      "Happy New Year, everyone! May your attendance be 75% and your Wi-Fi be 100%.",
+      "Naya saal mubarak! May your assignments be short, your deadlines long and your canteen queue empty.",
+      "Wishing you a 2027 with fewer 8 am classes and more surprise holidays.",
+      "New year resolution: start studying early. Reality check: see you on the night before the exam. Happy New Year!",
+      "May your phone battery last the whole lecture and your friend's charger always be nearby. Happy New Year!",
+      "Wishing everyone a year where the printer works, the lab is open and the faculty says 'open book'.",
+      "May 2027 give you a free period exactly when you need to finish that record file. Happy New Year!",
+      "Happy New Year! May your group project partners reply within one hour and actually do their part.",
+      "Wishing you a semester where the bus is on time, the mess food is hot and the quiz is cancelled.",
+      "May the faculty forget to give surprise tests and remember to give extra marks. Happy New Year!",
+      "New year, same group chat, 400 unread messages. Happy New Year to the whole gang!",
+      "Wishing you enough sleep to wake up for the 9 am class and enough luck to still be on time. Happy New Year!"
+    ],
+    sweet:[
+      "Happy New Year, everyone! Thank you for making college feel like a community. Wishing you health, good friends and all the good luck.",
+      "Here is to a new year of new friends, new memories and the courage to try things. Happy New Year!",
+      "Wishing every one of you a year full of calm mornings, good news and people who make you laugh.",
+      "May 2027 be kind to you. May you find time to rest and people who cheer for you. Happy New Year!",
+      "Whatever last year was like, you made it through. Here is to a gentler, brighter year ahead. Happy New Year!",
+      "Wishing you strength for the hard days and joy on the easy ones. Happy New Year, everyone!",
+      "May this year bring you closer to the people and dreams that matter to you. Happy New Year!",
+      "To everyone in this group, known or not yet known: I hope you have a wonderful year. Happy New Year!",
+      "Wishing you good health, steady progress and a few unexpected reasons to smile in 2027.",
+      "May every effort you put in this year come back to you as something good. Happy New Year!",
+      "A new year is a fresh page. I hope you fill it with things you are proud of. Happy New Year!",
+      "Wishing you friendships that last beyond college and memories you will smile about for years. Happy New Year!"
+    ],
+    filmy:[
+      "Zindagi ek lambi class hai, doston. Is saal bhi saath mein bunk karenge. Happy New Year!",
+      "Kuch kuch hota hai, jab naya saal aata hai. Sabko bahut bahut shubhkamnayein!",
+      "Picture abhi baaki hai, 2027. Sabko naya saal mubarak ho!",
+      "Naya saal, naya scene. Hero banne ka time aa gaya hai, sab apni entry maaro. Happy New Year!",
+      "Dosti ka rishta sabse alag hai. 2027 mein bhi sab saath rahenge. Happy New Year, doston!",
+      "Is saal ka climax sabse zabardast hoga. Tayyar rehna, sabko Happy New Year!",
+      "Kal ki tension kal dekhenge, aaj raat party hai. Naya saal mubarak, college waalon!",
+      "Interval ke baad ab naya chapter shuru. Sabko 2027 ki dher saari shubhkamnayein!",
+      "Dil mein khushi, jeb mein thoda paisa aur group mein sab yaar. Happy New Year!",
+      "Har kisi ke liye ek happy ending likhi hai is saal. Naya saal mubarak ho!",
+      "Bade bade sapne dekhna, chhoti chhoti baaton mein khush rehna. Happy New Year, doston!",
+      "Canteen ki chai aur yaaron ka saath, bas yahi chahiye 2027 mein. Naya saal mubarak!"
+    ],
+    topper:[
+      "Happy New Year! Goal for 2027: read the syllabus before the night before the exam.",
+      "New year, new notes, same group chat. May your CGPA go up and your stress go down.",
+      "Wishing you a year of clean notes, clear concepts and full marks in everything you start.",
+      "Resolution for 2027: revise weekly, sleep daily and stop saying 'I will start tomorrow'. Happy New Year!",
+      "May your highlighters never dry and your doubts always get cleared. Happy New Year, everyone!",
+      "Wishing you a timetable you follow, targets you hit and a result you are proud of. Happy New Year!",
+      "Small steps every day beat big plans on the last night. Here is to a consistent 2027!",
+      "May every concept click on the first read and every formula stay in memory. Happy New Year!",
+      "New year, fresh notebook. Write the date, write the goal and start. Happy New Year!",
+      "Wishing you focus when it matters, rest when you need it and success you earn. Happy New Year!",
+      "2027 plan: attend more, procrastinate less and help a friend with notes. Happy New Year!",
+      "May your hard work this year surprise even you. Happy New Year, future toppers!"
+    ]
+  };
+  var bags={}, lastIdx={}, seen={}, baseWish='';
+  function nextWish(cat){
+    var list=wishes[cat], bag=bags[cat];
+    if(!bag||!bag.length){
+      bag=shuffle(list.map(function(_,i){return i}));
+      if(bag.length>1&&bag[bag.length-1]===lastIdx[cat]){var t=bag[0];bag[0]=bag[bag.length-1];bag[bag.length-1]=t}
+      bags[cat]=bag; seen[cat]=0;
+    }
+    var i=bag.pop(); lastIdx[cat]=i; seen[cat]++;
+    baseWish=list[i];
+    $('wcount').textContent='Wish '+seen[cat]+' of '+list.length+' in this style. Nothing repeats until you have seen them all.';
+    renderWish();
+  }
+  function renderWish(){
+    var n=$('wname').value.trim();
+    $('wish').textContent=baseWish+(n?"\n\n- "+n:"");
+  }
+  nextWish('funny');
+  $('reload').addEventListener('click',function(){
+    var b=this; nextWish($('wstyle').value);
+    if(!reduce){b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')}
+    $('toast').textContent='';
+  });
+  $('wstyle').addEventListener('change',function(){nextWish(this.value)});
+  $('wname').addEventListener('input',renderWish);
+  $('wname').addEventListener('change',function(){setName(this.value); if(!$('cname').value)$('cname').value=this.value.trim()});
+  $('copy').addEventListener('click',function(){
+    var txt=$('wish').textContent;
+    lastWish={style:$('wstyle').value,text:txt}; cloudSave({lastWish:lastWish});
+    function ok(){$('toast').textContent='Copied. Paste it in the group.'}
+    function fail(){
+      var r=document.createRange();r.selectNodeContents($('wish'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      $('toast').textContent='Selected. Use copy on your keyboard or long press.';
+    }
+    try{navigator.clipboard.writeText(txt).then(ok,fail)}catch(e){fail()}
+  });
+
+  /* ---------- game tabs ---------- */
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('.gtab'));
+  function showGame(g){
+    tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-g')===g?'true':'false')});
+    Array.prototype.forEach.call(document.querySelectorAll('.gpanel'),function(p){p.hidden=p.getAttribute('data-g')!==g});
+    if(g!=='stars')stopStars();
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){showGame(t.getAttribute('data-g'))})});
+
+  /* ---------- game 1: memory match ---------- */
+  var mWords=["Cake","Cheers","Gift","Star","Clock","Dance"],
+      mTint=["#ffd23f","#ff9a85","#8fd3ff","#9be7b9","#d6b8ff","#ffb3d1"],
+      mGrid=$('mem'), mFirst=null, mLock=false, mMoves=0, mMatched=0, MK='naya-saal-2027-mem';
+  function mBest(){var b=parseInt(load(MK),10);$('mBest').textContent=b?'Best: '+b+' moves':''}
+  function mReveal(b){var k=+b.getAttribute('data-k');b.classList.add('up');b.textContent=mWords[k];b.style.background=mTint[k];b.setAttribute('aria-label',mWords[k])}
+  function mHide(b){b.classList.remove('up');b.textContent='?';b.style.background='';b.setAttribute('aria-label','Hidden card')}
+  function mFlip(b){
+    if(mLock||b.classList.contains('up'))return;
+    mReveal(b);
+    if(!mFirst){mFirst=b;return}
+    mMoves++; $('mMoves').textContent='Moves: '+mMoves;
+    if(mFirst.getAttribute('data-k')===b.getAttribute('data-k')){
+      mFirst=null; mMatched++;
+      if(mMatched===6){
+        $('mMsg').textContent='All pairs found in '+mMoves+' moves. Happy New Year!';
+        var best=parseInt(load(MK),10); if(!best||mMoves<best)save(MK,String(mMoves)); mBest(); cheer();
+        cloudSave({scores:{memory:parseInt(load(MK),10)||mMoves}});
+      }
+    } else {
+      mLock=true; var a=mFirst; mFirst=null;
+      setTimeout(function(){mHide(a);mHide(b);mLock=false},800);
+    }
+  }
+  function mStart(){
+    mGrid.innerHTML=''; mFirst=null; mLock=false; mMoves=0; mMatched=0;
+    $('mMoves').textContent='Moves: 0'; $('mMsg').textContent=''; mBest();
+    var deck=[]; for(var i=0;i<6;i++){deck.push(i);deck.push(i)} shuffle(deck);
+    deck.forEach(function(k){
+      var b=document.createElement('button'); b.type='button'; b.className='mcard'; b.textContent='?';
+      b.setAttribute('data-k',k); b.setAttribute('aria-label','Hidden card');
+      b.addEventListener('click',function(){mFlip(b)});
+      mGrid.appendChild(b);
+    });
+  }
+  $('mNew').addEventListener('click',mStart); mStart();
+
+  /* ---------- game 2: catch the stars ---------- */
+  var arena=$('arena'), star=$('star'), sTimer=null, sMover=null, sLeft=20, sCount=0, sRun=false, SK='naya-saal-2027-stars';
+  function sBest(){var b=parseInt(load(SK),10);$('sBest').textContent=b?'Best: '+b:''}
+  function sUpdate(){$('sTime').textContent='Time: '+sLeft;$('sScore').textContent='Stars: '+sCount}
+  function place(){
+    var aw=Math.max(arena.clientWidth-54,0), ah=Math.max(arena.clientHeight-54,0);
+    star.style.left=Math.random()*aw+'px'; star.style.top=Math.random()*ah+'px';
+  }
+  function stopStars(){clearInterval(sTimer);clearInterval(sMover);sRun=false;star.hidden=true}
+  function endStars(){
+    stopStars();
+    var best=parseInt(load(SK),10); var nb=!best||sCount>best; if(nb)save(SK,String(sCount)); sBest();
+    cloudSave({scores:{stars:parseInt(load(SK),10)||sCount}});
+    $('sMsg').textContent='Time up. You caught '+sCount+' stars'+(nb&&sCount>0?'. New best!':'.');
+    $('sStart').textContent='Play again'; if(sCount>0)cheer();
+  }
+  function startStars(){
+    stopStars(); sCount=0; sLeft=20; sRun=true; star.hidden=false; place(); sUpdate();
+    $('sMsg').textContent=''; $('sStart').textContent='Restart';
+    sTimer=setInterval(function(){sLeft--; sUpdate(); if(sLeft<=0)endStars()},1000);
+    sMover=setInterval(place,900);
+  }
+  star.addEventListener('click',function(){
+    if(!sRun)return; sCount++; sUpdate(); place();
+    clearInterval(sMover); sMover=setInterval(place,900);
+  });
+  $('sStart').addEventListener('click',startStars); sBest();
+
+  /* ---------- game 3: new year quiz ---------- */
+  var quiz=[
+    {q:"Which festival marks the Bengali New Year?",o:["Poila Boishakh","Durga Puja","Rath Yatra","Kali Puja"],a:0,e:"Poila Boishakh is the first day of the Bengali calendar, in mid April."},
+    {q:"Times Square, home of the famous New Year's Eve ball drop, is in which city?",o:["London","New York","Sydney","Paris"],a:1,e:"The ball drop happens in New York City."},
+    {q:"People in Spain eat twelve of which food at midnight for good luck?",o:["Olives","Laddoos","Grapes","Cherries"],a:2,e:"One grape for each chime of midnight."},
+    {q:"The song Auld Lang Syne is linked to a poem by Robert Burns from which country?",o:["Scotland","Ireland","Wales","England"],a:0,e:"Burns was a Scottish poet."},
+    {q:"How many days will the year 2027 have?",o:["364","366","360","365"],a:3,e:"2027 is not a leap year, so February has 28 days."}
+  ];
+  var qi=0, qScore=0;
+  function qShow(){
+    var it=quiz[qi]; $('tCount').textContent='Question '+(qi+1)+' of '+quiz.length+'  |  Score '+qScore;
+    $('tq').textContent=it.q; $('tMsg').textContent=''; $('tNext').hidden=true; $('to').innerHTML='';
+    it.o.forEach(function(t,i){
+      var b=document.createElement('button'); b.type='button'; b.className='opt'; b.textContent=t;
+      b.addEventListener('click',function(){qPick(i)});
+      $('to').appendChild(b);
+    });
+  }
+  function qPick(i){
+    var it=quiz[qi], bs=$('to').children;
+    Array.prototype.forEach.call(bs,function(b,k){b.disabled=true;if(k===it.a)b.classList.add('ok');else if(k===i)b.classList.add('bad')});
+    if(i===it.a){qScore++;$('tMsg').textContent='Correct. '+it.e}else{$('tMsg').textContent='Not this time. '+it.e}
+    $('tCount').textContent='Question '+(qi+1)+' of '+quiz.length+'  |  Score '+qScore;
+    $('tNext').textContent=qi===quiz.length-1?'See my score':'Next question'; $('tNext').hidden=false;
+  }
+  $('tNext').addEventListener('click',function(){
+    if(qi===quiz.length-1&&this.getAttribute('data-end')!=='1'){
+      $('tCount').textContent='Quiz finished'; $('tq').textContent='You scored '+qScore+' out of '+quiz.length+'.';
+      $('to').innerHTML=''; $('tMsg').textContent=qScore===quiz.length?'Perfect score. Happy New Year!':'Good effort. Try again for a higher score.';
+      var qb=Math.max(qScore,parseInt(load(QK),10)||0); save(QK,String(qb)); cloudSave({scores:{quiz:qb}});
+      this.textContent='Play again'; this.setAttribute('data-end','1'); if(qScore>=4)cheer(); return;
+    }
+    if(this.getAttribute('data-end')==='1'){this.removeAttribute('data-end');qi=0;qScore=0;qShow();return}
+    qi++; qShow();
+  });
+  qShow();
+
+  /* ---------- game 4: guess the number ---------- */
+  var secret=0, tries=0, gOver=false;
+  function gNew(){
+    secret=1+Math.floor(Math.random()*50); tries=6; gOver=false;
+    $('gIn').value=''; $('gIn').disabled=false; $('gGo').disabled=false;
+    $('gMsg').textContent='Ready. You have 6 tries.';
+  }
+  function gGuess(){
+    if(gOver)return;
+    var v=parseInt($('gIn').value,10);
+    if(isNaN(v)||v<1||v>50){$('gMsg').textContent='Type a number from 1 to 50.';return}
+    tries--;
+    if(v===secret){$('gMsg').textContent='Yes, it was '+secret+'. You got it with '+(6-tries)+' '+((6-tries)===1?'try':'tries')+'.';gOver=true;cheer();var gt=6-tries,gb=parseInt(load(GK),10);if(!gb||gt<gb)gb=gt;save(GK,String(gb));cloudSave({scores:{guess:gb}})}
+    else if(tries<=0){$('gMsg').textContent='Out of tries. The number was '+secret+'.';gOver=true}
+    else{$('gMsg').textContent=(v<secret?'Higher. ':'Lower. ')+tries+' '+(tries===1?'try':'tries')+' left.'}
+    if(gOver){$('gIn').disabled=true;$('gGo').disabled=true}
+    $('gIn').value='';
+  }
+  $('gGo').addEventListener('click',gGuess);
+  $('gIn').addEventListener('keydown',function(e){if(e.key==='Enter')gGuess()});
+  $('gNew').addEventListener('click',gNew); gNew();
+
+  /* ---------- game 5: word scramble ---------- */
+  var pool=["FIREWORKS","RESOLUTION","MIDNIGHT","CELEBRATE","COUNTDOWN","SPARKLER","GREETINGS","FRIENDSHIP"];
+  var wsList=[], wsI=0, wsScore=0, wsDone=false;
+  function scramble(w){var a=w.split(''),s;do{shuffle(a);s=a.join('')}while(s===w);return s}
+  function wsStart(){
+    wsList=shuffle(pool.slice()).slice(0,6); wsI=0; wsScore=0; wsDone=false;
+    $('wsGo').disabled=false;$('wsHint').disabled=false;$('wsSkip').disabled=false;$('wsIn').disabled=false;
+    wsShow();
+  }
+  function wsShow(){
+    $('wsCount').textContent='Word '+(wsI+1)+' of '+wsList.length+'  |  Score '+wsScore;
+    $('wsWord').textContent=scramble(wsList[wsI]); $('wsIn').value=''; $('wsMsg').textContent='';
+  }
+  function wsNext(){
+    wsI++;
+    if(wsI>=wsList.length){
+      wsDone=true; var wb=Math.max(wsScore,parseInt(load(WK),10)||0); save(WK,String(wb)); cloudSave({scores:{scramble:wb}}); $('wsCount').textContent='Round finished'; $('wsWord').textContent=wsScore+' out of '+wsList.length;
+      $('wsMsg').textContent=wsScore>=5?'Brilliant. Happy New Year!':'Good try. Press Skip to play another round.';
+      $('wsGo').disabled=true;$('wsHint').disabled=true;$('wsIn').disabled=true; if(wsScore>=5)cheer(); return;
+    }
+    wsShow();
+  }
+  function wsCheck(){
+    if(wsDone)return;
+    var g=$('wsIn').value.trim().toUpperCase();
+    if(!g){$('wsMsg').textContent='Type your answer first.';return}
+    if(g===wsList[wsI]){wsScore++;$('wsMsg').textContent='Correct!';setTimeout(wsNext,600)}
+    else{$('wsMsg').textContent='Not quite. Try again or use the hint.'}
+  }
+  $('wsGo').addEventListener('click',wsCheck);
+  $('wsIn').addEventListener('keydown',function(e){if(e.key==='Enter')wsCheck()});
+  $('wsHint').addEventListener('click',function(){if(!wsDone)$('wsMsg').textContent='It starts with '+wsList[wsI].charAt(0)+' and has '+wsList[wsI].length+' letters.'});
+  $('wsSkip').addEventListener('click',function(){if(wsDone){wsStart()}else{$('wsMsg').textContent='';wsNext()}});
+  wsStart();
+
+  /* ---------- result card picture ---------- */
+  var cardBlob=null, dl=null;
+  function num(k){var v=parseInt(load(k),10);return isNaN(v)?null:v}
+  function myScores(){
+    var s={},v;
+    if((v=num(MK))!==null)s.memory=v;
+    if((v=num(SK))!==null)s.stars=v;
+    if((v=num(QK))!==null)s.quiz=v;
+    if((v=num(GK))!==null)s.guess=v;
+    if((v=num(WK))!==null)s.scramble=v;
+    return s;
+  }
+  function scoreLines(){
+    var s=myScores(), out=[];
+    if(s.memory!==undefined)out.push('Memory match: '+s.memory+' moves');
+    if(s.stars!==undefined)out.push('Catch the stars: '+s.stars);
+    if(s.quiz!==undefined)out.push('New Year quiz: '+s.quiz+' of 5');
+    if(s.guess!==undefined)out.push('Number guess: '+s.guess+(s.guess===1?' try':' tries'));
+    if(s.scramble!==undefined)out.push('Word scramble: '+s.scramble+' of 6');
+    return out;
+  }
+  function isBingo(){return lines.some(function(l){return l.every(function(i){return state.indexOf(i)>-1})})}
+  function wrapText(c,text,x,y,maxW,lh,maxLines){
+    var words=text.split(' '),line='',n=0;
+    for(var i=0;i<words.length;i++){
+      var t=line?line+' '+words[i]:words[i];
+      if(c.measureText(t).width>maxW&&line){
+        if(n===maxLines-1){c.fillText(line+'...',x,y);return y+lh}
+        c.fillText(line,x,y); y+=lh; n++; line=words[i];
+      } else line=t;
+    }
+    c.fillText(line,x,y); return y+lh;
+  }
+  function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+  function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function marigold(g,x,y,r){
+    var cs=['#ff8a1f','#ffb21f','#ffd23f'];
+    g.lineWidth=1.5; g.strokeStyle='rgba(140,60,0,.45)';
+    for(var ring=0;ring<3;ring++){
+      var n=12-ring*2, pr=r*(1-ring*.27);
+      g.fillStyle=cs[ring];
+      for(var k=0;k<n;k++){
+        g.save(); g.translate(x,y); g.rotate(Math.PI*2*k/n+ring*.4);
+        g.beginPath(); g.ellipse(pr*.62,0,pr*.4,pr*.21,0,0,6.2832); g.fill(); g.stroke(); g.restore();
+      }
+    }
+    g.fillStyle='#b34700'; g.beginPath(); g.arc(x,y,r*.13,0,6.2832); g.fill();
+  }
+  function bloom(g,x,y,r,c1,c2){
+    g.lineWidth=2; g.strokeStyle='rgba(120,0,50,.35)';
+    for(var k=0;k<5;k++){
+      g.save(); g.translate(x,y); g.rotate(Math.PI*2*k/5-1.2);
+      g.fillStyle=c1; g.beginPath(); g.ellipse(r*.55,0,r*.5,r*.34,0,0,6.2832); g.fill(); g.stroke(); g.restore();
+    }
+    g.fillStyle=c2; g.beginPath(); g.arc(x,y,r*.2,0,6.2832); g.fill();
+    g.fillStyle='#fff3c4';
+    for(var j=0;j<5;j++){g.beginPath();g.arc(x+Math.cos(j*1.26)*r*.3,y+Math.sin(j*1.26)*r*.3,r*.05,0,6.2832);g.fill()}
+  }
+  function leaf(g,x,y,len,rot){
+    g.save(); g.translate(x,y); g.rotate(rot); g.fillStyle='#2fa062';
+    g.beginPath(); g.ellipse(len/2,0,len/2,len*.22,0,0,6.2832); g.fill(); g.restore();
+  }
+  function garland(g,at,n,r){
+    g.strokeStyle='#1f7a48'; g.lineWidth=6; g.beginPath();
+    for(var i=0;i<=40;i++){var p=at(i/40); if(i)g.lineTo(p[0],p[1]); else g.moveTo(p[0],p[1])}
+    g.stroke();
+    for(var j=0;j<=n;j++){
+      var t=j/n, p1=at(t), q=at(Math.min(t+.01,1)), a=Math.atan2(q[1]-p1[1],q[0]-p1[0]);
+      leaf(g,p1[0],p1[1],r*1.3,a+.9); leaf(g,p1[0],p1[1],r*1.3,a-.9);
+    }
+    for(var k=0;k<n;k++){
+      var m=at((k+.5)/n);
+      if(k%4===2)bloom(g,m[0],m[1],r*1.05,'#ff5d9a','#ffd23f'); else marigold(g,m[0],m[1],r);
+    }
+  }
+  function balloon(g,x,y,rx,ry,col){
+    g.strokeStyle='rgba(255,255,255,.7)'; g.lineWidth=2; g.beginPath(); g.moveTo(x,y+ry); g.quadraticCurveTo(x-14,y+ry+50,x+6,y+ry+110); g.stroke();
+    g.fillStyle=col; g.beginPath(); g.ellipse(x,y,rx,ry,0,0,6.2832); g.fill();
+    g.beginPath(); g.moveTo(x,y+ry-2); g.lineTo(x-7,y+ry+10); g.lineTo(x+7,y+ry+10); g.closePath(); g.fill();
+    g.fillStyle='rgba(255,255,255,.45)'; g.beginPath(); g.ellipse(x-rx*.4,y-ry*.4,rx*.18,ry*.28,-.5,0,6.2832); g.fill();
+  }
+  function burstArt(g,x,y,r,c1,c2){
+    g.lineCap='round';
+    for(var k=0;k<16;k++){
+      var a=Math.PI*2*k/16, c=k%2?c1:c2;
+      g.strokeStyle=c; g.fillStyle=c; g.lineWidth=5;
+      g.beginPath(); g.moveTo(x+Math.cos(a)*r*.25,y+Math.sin(a)*r*.25); g.lineTo(x+Math.cos(a)*r*.75,y+Math.sin(a)*r*.75); g.stroke();
+      g.beginPath(); g.arc(x+Math.cos(a)*r,y+Math.sin(a)*r,5,0,6.2832); g.fill();
+    }
+  }
+  function sparkle(g,x,y,s){
+    g.beginPath(); g.moveTo(x,y-s); g.quadraticCurveTo(x,y,x+s,y); g.quadraticCurveTo(x,y,x,y+s); g.quadraticCurveTo(x,y,x-s,y); g.quadraticCurveTo(x,y,x,y-s); g.fill();
+  }
+  function drawCard(name){
+    var c=document.createElement('canvas'); c.width=1080; c.height=1350; var g=c.getContext('2d');
+    var F='"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif', B='"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif';
+    var INK='#17181f', TAXI='#f6c52c', TRAM='#2347d5';
+    var R=rng(hash((name||'naya saal').toLowerCase())), pal=['#ffd23f','#ff6b4a','#ffffff','#7fd0ff','#6be39a','#ff9ad0'], i;
+    var bg=g.createLinearGradient(0,0,0,1350); bg.addColorStop(0,'#223096'); bg.addColorStop(1,'#101a5c');
+    g.fillStyle=bg; g.fillRect(0,0,1080,1350);
+
+    g.fillStyle='#ffffff';
+    for(i=0;i<50;i++){g.globalAlpha=.4+R()*.5; g.beginPath(); g.arc(R()*1080,30+R()*420,1+R()*2.2,0,6.2832); g.fill()}
+    g.globalAlpha=1;
+    for(i=0;i<6;i++){g.fillStyle=i%2?'#ffd23f':'#ffffff'; sparkle(g,60+R()*960,230+R()*200,10+R()*8)}
+    for(i=0;i<46;i++){
+      g.save(); g.translate(R()*1080,215+R()*230); g.rotate(R()*6.28); g.fillStyle=pal[Math.floor(R()*pal.length)];
+      if(i%3)g.fillRect(-6,-3,13,7); else {g.beginPath();g.arc(0,0,5,0,6.2832);g.fill()}
+      g.restore();
+    }
+    burstArt(g,115,255,62,pal[0],pal[1]); burstArt(g,975,265,58,pal[3],pal[5]);
+    balloon(g,175,375,30,38,'#ff6b9a'); balloon(g,240,398,24,31,'#ffd23f'); balloon(g,915,370,30,38,'#6be39a'); balloon(g,850,395,24,31,'#7fd0ff');
+    garland(g,function(t){var u=1-t;return [u*u*-30+2*u*t*540+t*t*1110,u*u*55+2*u*t*265+t*t*55]},16,40);
+
+    g.textAlign='center'; g.textBaseline='alphabetic';
+    g.fillStyle=TAXI; g.font='800 36px '+B; g.fillText('HAPPY NEW YEAR',540,250);
+    g.font='800 210px '+F; g.fillStyle=TAXI; g.fillText('2027',548,428); g.fillStyle='#ffffff'; g.fillText('2027',540,420);
+
+    rrect(g,74,464,960,790,26); g.fillStyle='#0b1240'; g.fill();
+    rrect(g,60,450,960,790,26); g.fillStyle='#ffffff'; g.fill(); g.lineWidth=8; g.strokeStyle=INK; g.stroke();
+
+    g.textAlign='left';
+    var title=name?(name+"'s 2027"):'My 2027', nfs=56; g.font='800 '+nfs+'px '+F;
+    while(g.measureText(title).width>840&&nfs>32){nfs-=4;g.font='800 '+nfs+'px '+F}
+    g.fillStyle=INK; g.fillText(title,110,540);
+
+    var f=lastFortune, ffs=(f&&f.text.length>75)?34:40;
+    g.font='700 '+ffs+'px '+B; g.fillStyle=INK;
+    var y=f?wrapText(g,f.text,110,612,860,ffs+12,4):wrapText(g,'Reveal your fortune on the page to add it here.',110,612,860,ffs+12,2);
+    var cx=110, cy=y-12;
+    function pill(label,swatch){
+      g.font='800 28px '+B; var w=g.measureText(label).width+40+(swatch?36:0);
+      if(cx+w>970){cx=110;cy+=80}
+      rrect(g,cx,cy,w,60,30); g.fillStyle='#fff3c4'; g.fill(); g.lineWidth=4; g.strokeStyle=INK; g.stroke();
+      var tx=cx+20;
+      if(swatch){g.beginPath();g.arc(cx+34,cy+30,13,0,6.2832);g.fillStyle=swatch;g.fill();g.lineWidth=3;g.stroke();tx=cx+56}
+      g.fillStyle=INK; g.fillText(label,tx,cy+40); cx+=w+14;
+    }
+    if(f){pill('Lucky no. '+f.num);pill(f.color,f.hex);pill(f.mood)}
+    g.fillStyle=INK; g.fillRect(110,950,860,4);
+
+    for(i=0;i<9;i++){
+      var gx=110+(i%3)*64, gy=985+Math.floor(i/3)*64;
+      g.fillStyle=state.indexOf(i)>-1?TRAM:'#ffffff'; g.fillRect(gx,gy,56,56);
+      g.lineWidth=4; g.strokeStyle=INK; g.strokeRect(gx,gy,56,56);
+    }
+    var items=['Bingo: '+state.length+' of 9'+(isBingo()?' (bingo!)':'')].concat(scoreLines());
+    if(items.length===1)items.push('Play the games to add scores');
+    g.font='700 27px '+B; g.fillStyle=INK;
+    items.slice(0,6).forEach(function(t,k){g.fillText(t,340,1015+k*34)});
+
+    marigold(g,62,452,46); bloom(g,1018,452,46,'#ff5d9a','#ffd23f');
+
+    g.textAlign='center'; g.fillStyle=TAXI; g.font='800 50px '+F; g.fillText('Happy New Year!',540,1296);
+    garland(g,function(t){return [-20+t*1120,1362-8*Math.sin(t*Math.PI*7)]},14,42);
+    return c;
+  }
+  function makeCard(){
+    var n=($('cname').value||$('fname').value||'').trim();
+    if(n&&!$('fname').value)$('fname').value=n;
+    setName(n);
+    if($('fortune').hidden)fortune();
+    var ready=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('800 60px "Bricolage Grotesque"'),document.fonts.load('700 30px "Manrope"')]).catch(function(){}):Promise.resolve();
+    ready.then(function(){
+      var c=drawCard(n);
+      $('cardImg').src=c.toDataURL('image/png');
+      cardBlob=null;
+      c.toBlob(function(b){cardBlob=b},'image/png');
+      $('cardBox').hidden=false;
+      $('cardHint').textContent='Tap Download my card. If nothing happens, press and hold the picture to save it.';
+    });
+  }
+  $('mkCard').addEventListener('click',makeCard);
+  $('cname').addEventListener('keydown',function(e){if(e.key==='Enter')makeCard()});
+  $('cname').addEventListener('change',function(){setName(this.value)});
+  $('saveCard').addEventListener('click',function(){
+    var hint=$('cardHint');
+    var slug=(myName||'card').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,20)||'card';
+    var fname='new-year-2027-'+slug+'.png';
+    var pressHold='Press and hold the picture above, then choose Save to Photos / Download image.';
+    function fallback(){hint.textContent=pressHold}
+    function viaAnchor(){
+      try{
+        var a=document.createElement('a'); a.href=URL.createObjectURL(cardBlob); a.download=fname;
+        document.body.appendChild(a); a.click(); a.remove();
+        hint.textContent='If the download did not start, '+pressHold.charAt(0).toLowerCase()+pressHold.slice(1);
+      }catch(e){fallback()}
+    }
+    function viaDownloads(){
+      if(!dl){viaAnchor();return}
+      dl.save({filename:fname,data:cardBlob}).then(function(){
+        hint.textContent='Saved. Post it anywhere.';
+      },function(e){
+        if(e&&e.code==='declined')return;
+        viaAnchor();
+      });
+    }
+    function go(){
+      /* 1. Phones: native share sheet (Save Image, WhatsApp, Instagram, etc.) */
+      var file=null;
+      try{file=new File([cardBlob],fname,{type:'image/png'})}catch(e){}
+      if(file&&navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:'My New Year 2027 card'}).then(function(){
+          hint.textContent='Done. Post it anywhere.';
+        },function(e){
+          if(e&&e.name==='AbortError')return;
+          viaDownloads();
+        });
+        return;
+      }
+      /* 2. Downloads capability, then plain link download */
+      viaDownloads();
+    }
+    if(cardBlob){go();return}
+    /* blob not ready yet (or toBlob failed): rebuild it from the picture */
+    var img=$('cardImg');
+    var cv=document.createElement('canvas'); cv.width=1080; cv.height=1350;
+    try{
+      cv.getContext('2d').drawImage(img,0,0,1080,1350);
+      cv.toBlob(function(b){if(b){cardBlob=b;go()}else fallback()},'image/png');
+    }catch(e){fallback()}
+  });
+
+  /* ---------- load and save from the database ---------- */
+  function snapshotData(){
+    var d={name:myName||'',bingo:state.slice(),bingoDone:isBingo(),scores:myScores()};
+    if(lastFortune)d.fortune=lastFortune;
+    if(lastWish)d.lastWish=lastWish;
+    return d;
+  }
+  function mergeBest(k,v,low){
+    v=parseInt(v,10); if(!v)return;
+    var cur=parseInt(load(k),10);
+    if(!cur||(low?v<cur:v>cur))save(k,String(v));
+  }
+  function applyBingo(arr){
+    state=arr.map(Number).filter(function(i){return i>=0&&i<9});
+    save(KEY,JSON.stringify(state));
+    Array.prototype.forEach.call(grid.children,function(b,i){b.setAttribute('aria-pressed',state.indexOf(i)>-1?'true':'false')});
+    score(false);
+  }
+  function hydrate(d){
+    if(d.name&&!$('fname').value){$('fname').value=d.name;$('cname').value=d.name;myName=d.name}
+    if(d.fortune&&!lastFortune){lastFortune=d.fortune;showFortune(d.fortune)}
+    if(Array.isArray(d.bingo)&&!state.length)applyBingo(d.bingo);
+    if(d.lastWish&&!lastWish)lastWish=d.lastWish;
+    var s=d.scores||{};
+    mergeBest(MK,s.memory,true); mBest();
+    mergeBest(SK,s.stars,false); sBest();
+    mergeBest(QK,s.quiz,false); mergeBest(GK,s.guess,true); mergeBest(WK,s.scramble,false);
+  }
+
+  async function cloudInit(){
+    if(!window.claude||!window.claude.use)return;
+    var user=await claude.use('user'), dbx=await claude.use('db');
+    dl=await claude.use('downloads');
+    var uid=user?await user.id():null;
+    if(!dbx||!uid){cloudStatus('Saving for the organiser is not available in this view. Your card still works.');return}
+    if((await user.can('data.write'))===false){cloudStatus('Saving needs contributor access, which this view does not have. Your card still works.');return}
+    cloud.ref=dbx.doc('results/'+uid);
+    var exists=false;
+    try{var snap=await cloud.ref.get(); exists=snap.exists; if(exists)hydrate(snap.data())}catch(e){}
+    var local=snapshotData();
+    if(!exists&&(local.name||local.fortune||local.bingo.length||Object.keys(local.scores).length))cloudSave(local);
+  }
+  /* ---------- midnight celebration ---------- */
+  var party=$('party'), c2=$('fx2'), x2=c2.getContext('2d'), p2=[], run2=false, burstT=null, lineT=null, lineI=0, lastFocus=null, W2=0, H2=0;
+  var partyLines=['Naya Saal Mubarak!','Wishing you health, good friends and good luck.','May 2027 be your best year yet.','Cheers to new friends and new memories.','Happy New Year, everyone!'];
+  function size2(){var r=c2.getBoundingClientRect();W2=r.width;H2=r.height;c2.width=Math.round(W2*dpr);c2.height=Math.round(H2*dpr);x2.setTransform(dpr,0,0,dpr,0,0)}
+  function burst2(x,y,n){
+    var a1=cols[Math.floor(Math.random()*cols.length)], a2=cols[Math.floor(Math.random()*cols.length)];
+    n=n||(reduce?20:70);
+    for(var i=0;i<n;i++){
+      var a=Math.PI*2*i/n+Math.random()*.15, sp=1.5+Math.random()*4;
+      p2.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,dec:.01+Math.random()*.012,col:i%3?a1:a2});
+    }
+  }
+  function frame2(){
+    if(!run2)return;
+    x2.globalCompositeOperation='destination-out'; x2.fillStyle='rgba(0,0,0,.2)'; x2.fillRect(0,0,W2,H2);
+    x2.globalCompositeOperation='lighter';
+    for(var i=p2.length-1;i>=0;i--){
+      var p=p2[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=.04; p.vx*=.985; p.life-=p.dec;
+      if(p.life<=0){p2.splice(i,1);continue}
+      x2.globalAlpha=Math.max(p.life,0); x2.fillStyle=p.col; x2.beginPath(); x2.arc(p.x,p.y,2.6,0,6.2832); x2.fill();
+    }
+    x2.globalAlpha=1; requestAnimationFrame(frame2);
+  }
+  function celebrate(){
+    if(!party.hidden)return;
+    lastFocus=document.activeElement; party.hidden=false; size2(); p2=[]; run2=true; requestAnimationFrame(frame2);
+    for(var i=0;i<7;i++)(function(i){setTimeout(function(){if(run2)burst2(W2*(.12+Math.random()*.76),H2*(.12+Math.random()*.55))},i*260)})(i);
+    if(!reduce)burstT=setInterval(function(){burst2(W2*(.1+Math.random()*.8),H2*(.1+Math.random()*.6))},650);
+    lineI=0; $('partyLine').textContent=partyLines[0];
+    if(!reduce)lineT=setInterval(function(){lineI=(lineI+1)%partyLines.length;$('partyLine').textContent=partyLines[lineI]},3200);
+    setTimeout(function(){$('partyClose').focus()},50);
+  }
+  function closeParty(){
+    party.hidden=true; run2=false; clearInterval(burstT); clearInterval(lineT);
+    if(lastFocus&&lastFocus.focus){try{lastFocus.focus()}catch(e){}}
+  }
+  $('partyClose').addEventListener('click',closeParty);
+  $('partyWish').addEventListener('click',function(){closeParty();$('wh').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+  party.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;var r=c2.getBoundingClientRect();burst2(e.clientX-r.left,e.clientY-r.top)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!party.hidden)closeParty()});
+  window.addEventListener('resize',function(){if(!party.hidden)size2()});
+  if(location.hash==='#celebrate')setTimeout(celebrate,400);
+
+  cloudInit().catch(function(){});
+})();
+</script>
+</body>
+</html>
